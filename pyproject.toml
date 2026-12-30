@@ -1,0 +1,42 @@
+[project]
+name = "roy-demo"
+version = "0.1.0"
+description = "Django + DRF practice project"
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "django>=5.2.20,<5.3",
+    "django-filter>=26.2,<27",
+    "djangorestframework>=3.18,<4",
+    "drf-spectacular>=0.30,<0.31",
+    "pydantic>=2.14,<3",
+    "pydantic-settings>=2.16,<3",
+]
+
+[dependency-groups]
+dev = [
+    "django-zeal>=2.3,<3",
+    "pre-commit>=4,<5",
+    "pytest>=9,<10",
+    "pytest-django>=4.14,<5",
+    "ruff>=0.17,<0.18",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 88
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# Each environment layers on base.py with a star import.
+"src/config/settings/*.py" = ["F403", "F405"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+pythonpath = ["src"]
+testpaths = ["src"]
