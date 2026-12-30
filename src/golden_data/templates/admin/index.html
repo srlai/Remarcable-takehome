@@ -1,0 +1,10 @@
+{% extends "admin/index.html" %}
+
+{% block content %}
+{% if user.is_superuser %}
+<ul class="object-tools">
+  <li><a href="{% url "golden_data_reset" %}">Reset to golden data</a></li>
+</ul>
+{% endif %}
+{{ block.super }}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "admin/base_site.html" %}
+
+{% block extrastyle %}
+{{ block.super }}
+<style>
+  .reset-buttons { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .reset-buttons input[type=submit], .reset-buttons a.button { margin: 0; padding: 10px 15px; font-size: 0.8125rem; line-height: 1.25; text-align: center; box-sizing: border-box; height: 36px; }
+</style>
+{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url "admin:index" %}">Home</a> &rsaquo; {{ title }}
+</div>
+{% endblock %}
+
+{% block content %}
+<p>This deletes <strong>everything</strong> in the local database, including every user, and loads the golden data: 40 products, 7 categories and 15 tags.</p>
+<p>Two users are created: the admin from <code>.env</code>, which you will be logged in as, and <code>staff@example.com</code>, who can't log in. This can't be undone.</p>
+<form method="post">
+  {% csrf_token %}
+  <div class="reset-buttons">
+    <input type="submit" value="Delete everything and reset">
+    <a href="{% url "admin:index" %}" class="button">Cancel</a>
+  </div>
+</form>
+{% endblock %}

@@ -9,6 +9,8 @@ DEBUG = False
 ALLOWED_HOSTS = []
 
 INSTALLED_APPS = [
+    # Before the admin, so its admin home page is used instead of Django's.
+    "golden_data",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
