@@ -20,6 +20,7 @@ INSTALLED_APPS = [
     "drf_spectacular",
     "accounts",
     "health",
+    "products",
 ]
 
 MIDDLEWARE = [
