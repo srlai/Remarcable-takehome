@@ -99,3 +99,11 @@ def test_categories_and_tags_are_returned_all_at_once(client):
 
     assert len(client.get("/api/v0/categories/").json()) == 7
     assert len(client.get("/api/v0/tags/").json()) == 35
+
+
+def test_product_detail_page_loads_the_product_from_the_api(client):
+    slug = "blue-cotton-shirt-vvVJbUuPkqJ8"
+
+    html = client.get(f"/products/{slug}/").content.decode()
+
+    assert f'data-api="{LIST}{slug}/"' in html

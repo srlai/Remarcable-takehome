@@ -1,0 +1,27 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product</title>
+  <link rel="stylesheet" href="{% static "products/products.css" %}">
+  <script src="{% static "products/product_detail.js" %}" defer></script>
+</head>
+<body>
+  <p><a href="{% url "product-list-page" %}">All products</a></p>
+
+  <main id="product" data-api="{% url "product-detail" slug=slug %}">
+    <h1 id="name">Loading…</h1>
+    <div id="details" hidden>
+      <p id="description"></p>
+      <dl>
+        <dt>Price</dt><dd id="price"></dd>
+        <dt>Stock</dt><dd id="stock"></dd>
+        <dt>Category</dt><dd id="categories"></dd>
+        <dt>Tags</dt><dd id="tags"></dd>
+      </dl>
+    </div>
+  </main>
+</body>
+</html>

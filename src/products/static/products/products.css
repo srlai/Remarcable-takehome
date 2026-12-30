@@ -1,0 +1,38 @@
+:root { --ink: #1f2933; --muted: #5f6c7b; --line: #d9dfe5; --accent: #2b6777; }
+a { color: var(--accent); }
+* { box-sizing: border-box; }
+body { max-width: 60rem; margin: 0 auto; padding: 2rem 1rem; color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+h1 { margin: 0 0 1rem; }
+
+#filters > label { font-weight: 600; }
+#search { display: block; width: 100%; margin: 0.25rem 0 1rem; padding: 0.6rem 0.75rem; border: 1px solid var(--line); border-radius: 6px; font: inherit; }
+fieldset { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin: 0 0 1rem; padding: 0; border: 0; }
+legend { padding: 0 0 0.25rem; font-weight: 600; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+
+.summary { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.summary p { margin: 0.75rem 0; font-weight: 600; }
+button { padding: 0.4rem 0.9rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--accent); font: inherit; cursor: pointer; }
+button:disabled { color: var(--muted); cursor: default; opacity: 0.6; }
+
+.table { overflow-x: auto; }
+table { width: 100%; min-width: 40rem; border-collapse: collapse; }
+th, td { padding: 0.75rem 1rem 0.75rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+th:last-child, td:last-child { padding-right: 0; }
+th:first-child { width: 45%; }
+.number { text-align: right; white-space: nowrap; }
+.categories, .tags, .description { color: var(--muted); font-size: 0.9rem; }
+.description { display: block; }
+.name { display: -webkit-box; font-weight: 600; overflow: hidden; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+
+th button { padding: 0; border: 0; background: none; font-weight: 600; }
+th button::after { content: " \2195"; color: var(--muted); }
+th[aria-sort="ascending"] button::after { content: " \25B2"; color: inherit; }
+th[aria-sort="descending"] button::after { content: " \25BC"; color: inherit; }
+
+nav { display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 1.5rem 0; }
+
+#product h1 { overflow-wrap: anywhere; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 2rem; }
+dt { color: var(--muted); }
+dd { margin: 0; }

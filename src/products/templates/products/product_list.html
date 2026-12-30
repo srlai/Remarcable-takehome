@@ -1,0 +1,70 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products</title>
+  <link rel="stylesheet" href="{% static "products/products.css" %}">
+  <script src="{% static "products/product_list.js" %}" defer></script>
+</head>
+<body>
+  <h1>Products</h1>
+
+  <form id="filters" data-api="{% url "product-list" %}">
+    <label for="search">Search</label>
+    <input type="search" id="search" name="search" placeholder="Name or description" autocomplete="off">
+
+    <fieldset>
+      <legend>Category</legend>
+      <label><input type="radio" name="category" value="" checked> All</label>
+      {% for category in categories %}
+      <label><input type="radio" name="category" value="{{ category.slug }}"> {{ category.name }}</label>
+      {% endfor %}
+    </fieldset>
+
+    <fieldset>
+      <legend>Tags</legend>
+      {% for tag in tags %}
+      <label><input type="checkbox" name="tag" value="{{ tag.slug }}"> {{ tag.name }}</label>
+      {% endfor %}
+    </fieldset>
+  </form>
+
+  <main>
+    <div class="summary">
+      <p id="count" role="status">Loading…</p>
+      <button type="button" id="clear">Clear all</button>
+    </div>
+    <div class="table">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col"><button type="button" data-sort="name">Name</button></th>
+            <th scope="col">Category</th>
+            <th scope="col">Tags</th>
+            <th scope="col" class="number"><button type="button" data-sort="price">Price</button></th>
+            <th scope="col" class="number"><button type="button" data-sort="stock">Stock</button></th>
+          </tr>
+        </thead>
+        <tbody id="results"></tbody>
+      </table>
+    </div>
+    <nav aria-label="Pages">
+      <button type="button" id="previous" disabled>Previous</button>
+      <span id="page"></span>
+      <button type="button" id="next" disabled>Next</button>
+    </nav>
+  </main>
+
+  <template id="product">
+    <tr>
+      <td><a class="name"></a><span class="description"></span></td>
+      <td class="categories"></td>
+      <td class="tags"></td>
+      <td class="price number"></td>
+      <td class="stock number"></td>
+    </tr>
+  </template>
+</body>
+</html>
