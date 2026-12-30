@@ -43,6 +43,7 @@ test:
 .PHONY: setup
 setup:
 	@$(MAKE) --no-print-directory check-tools
+	@UV_PYTHON_INSTALL_BIN=0 uv python install
 	@$(MAKE) --no-print-directory env
 	uv sync
 	uv run pre-commit install
