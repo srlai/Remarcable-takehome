@@ -1,0 +1,4 @@
+{% extends "admin/delete_confirmation.html" %}
+{% block content %}
+  {% if protected %}{% include "admin/products/category/in_use.html" %}{% else %}{{ block.super }}{% endif %}
+{% endblock %}
