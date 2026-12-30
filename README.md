@@ -1,12 +1,22 @@
-# roy-demo
+# Roy - Take home
 
 A product catalogue demo built with Django.
 
-- **Admin** (Django admin): add and edit products, categories and tags, or load sample data with one click.
-- **Product pages** (Django templates with a little JavaScript): search by name or description, filter by category and tags, sort, and open a product.
-- **API** (Django REST framework): a read-only API that the product pages get their data from.
+### Features
 
-It uses Python 3.14, Django 5.2 and SQLite, and runs in Docker.
+- **Product catalogue:** Search by name or description, filter by category and tags, sort, and view product details.
+- **API:** Read-only, versioned REST API built with Django REST Framework. The frontend fetches its data through the API.
+- **Admin:** Manage products, categories and tags through Django admin, or reset the database to sample data.
+
+### Tech stack
+
+- Python 3.14
+- Django 5.2
+- Django REST Framework
+- SQLite
+- Django templates + JavaScript
+- Docker + Docker Compose
+- OpenAPI documentation (drf-spectacular)
 
 ## Prerequisites
 
@@ -17,11 +27,7 @@ brew install uv
 brew install --cask docker-desktop
 ```
 
-Keep the `--cask`: without it you only get the `docker` command, not the app that runs the containers. Then open Docker Desktop and wait until it's running.
-
 On Linux, or without Homebrew, follow the install pages for [uv](https://docs.astral.sh/uv/getting-started/installation/) and [Docker](https://docs.docker.com/get-docker/). You also need `git`, `make` and `curl`, which a Mac already has once you've run `xcode-select --install`.
-
-You don't need to install Python or create a `.venv`. uv does both.
 
 ## Setup
 
@@ -39,10 +45,10 @@ You don't need to install Python or create a `.venv`. uv does both.
 
 4. Open the [products page](http://localhost:8010/products/).
 
-| | URL |
-|---|---|
+|          | URL                             |
+| -------- | ------------------------------- |
 | Products | http://localhost:8010/products/ |
-| Admin | http://localhost:8010/admin/ |
+| Admin    | http://localhost:8010/admin/    |
 | API docs | http://localhost:8010/api/docs/ |
 
 If port 8010 is taken, set `DJANGO_PORT` in `.env` and run `make compose-up`.
@@ -86,21 +92,11 @@ The reasons behind these are in [docs/decisions.md](docs/decisions.md).
 
 ## AI attribution
 
-| Part | What I gave | What Claude (Anthropic) did |
-|---|---|---|
-| Sample data | The size (40 products, 7 categories, 15 tags), the product rules, and that every use case must be covered | Drafted the dataset for my review, then built it |
-| Tests | The rules to protect, and to keep the suite small | Wrote the tests |
-| Product pages | What people should be able to do: search, filter and sort in a table | Wrote the Django templates, JavaScript and styling |
-
-## Other commands
-
-| Command | What it does |
-|---|---|
-| `make compose-up` / `make compose-down` | start or stop the app |
-| `make compose-rebuild` | rebuild without the cache, then start |
-| `make migrations` / `make migrate` | create or apply migrations (start the app first) |
-| `make generate-schema` | write the OpenAPI schema to `data/openapi-schema.yml` (start the app first) |
-| `docker compose logs -f django` | follow the logs, including warnings about N+1 queries |
+| Part          | What I gave                                                                                               | What Claude (Anthropic) did                        |
+| ------------- | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Sample data   | The size (40 products, 7 categories, 15 tags), the product rules, and that every use case must be covered | Drafted the dataset for my review, then built it   |
+| Tests         | The rules to protect, and to keep the suite small                                                         | Wrote the tests                                    |
+| Product pages | What people should be able to do: search, filter and sort in a table                                      | Wrote the Django templates, JavaScript and styling |
 
 To start over with an empty database, run `make compose-down`, delete `data/db.sqlite3`, then run `make compose-up`.
 
